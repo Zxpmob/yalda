@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فال حافظ شب یلدا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#16050d;--bg2:#3a0a1f;--red:#e0364f;--gold:#f0c985;--cream:#fff6ec;--muted:#d9bcc5;--line:rgba(240,201,133,.32)}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Vazirmatn",Tahoma,"Segoe UI",sans-serif;color:var(--cream);min-height:100vh;padding:26px 14px 44px;display:flex;justify-content:center;
+ background:radial-gradient(700px 420px at 90% -5%,#e0364f44,transparent),radial-gradient(600px 500px at 0% 105%,#f0c98530,transparent),linear-gradient(165deg,var(--bg1),var(--bg2));background-attachment:fixed;overflow-x:hidden}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.7;animation:tw 3s infinite ease-in-out}
+@keyframes tw{50%{opacity:.1;transform:scale(.6)}}
+main{width:100%;max-width:660px;position:relative;z-index:1}
+header{text-align:center;margin-bottom:20px}
+.tag{font-size:13px;color:var(--gold);letter-spacing:.12em}
+h1{font-size:34px;font-weight:800;margin-top:6px;background:linear-gradient(90deg,#ff8a9a,var(--gold),#ff8a9a);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{color:var(--muted);font-size:14px;margin-top:6px}
+
+/* شعر: بخش اصلی صفحه */
+.poem{background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.05));border:1px solid var(--line);border-radius:28px;padding:20px 14px 14px;
+ box-shadow:0 24px 70px #000a,0 0 0 1px #ffffff0a inset,0 0 60px #e0364f22;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:rise .7s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.badge{display:block;width:max-content;margin:0 auto 4px;font-size:13px;color:var(--gold);border:1px solid var(--line);border-radius:99px;padding:4px 16px}
+.ptitle{text-align:center;font-size:12px;color:var(--muted);margin-bottom:8px}
+.beyt{padding:8px 4px;text-align:center;font-size:17px;line-height:1.95;font-weight:600;border-bottom:1px solid #ffffff14}
+.beyt:last-child{border:0}
+.beyt span{display:block;color:var(--cream)}
+.beyt span+span{color:#ffe0c4}
+.fade{animation:fade .7s ease both}
+@keyframes fade{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:none}}
+
+/* تعبیر: متن روشن‌تر روی زمینهٔ تیره‌تر برای خوانایی بهتر */
+.tabir{margin-top:18px;background:rgba(10,2,8,.62);border:1px solid var(--line);border-right:4px solid var(--gold);border-radius:20px;padding:20px 20px 18px}
+.tabir h3{font-size:16px;color:var(--gold);margin-bottom:10px;font-weight:800}
+.tabir p{font-size:17px;line-height:2.1;color:#fff8f1;font-weight:400}
+.tabir p+p{margin-top:8px}
+
+.coupon{margin-top:18px;border:1.5px dashed var(--gold);border-radius:18px;padding:16px 18px;background:linear-gradient(135deg,#e0364f30,#f0c98512);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.coupon small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
+.coupon .desc{font-size:15px;font-weight:600}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;font-size:21px;font-weight:700;letter-spacing:.08em;color:var(--gold);margin-top:4px}
+button,.btn{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:11px 20px;font-weight:600;font-size:15px;transition:transform .15s;text-decoration:none;display:inline-block;text-align:center}
+button:active,.btn:active{transform:scale(.97)}
+.copy{background:var(--gold);color:#3a0a1f}
+.shop{display:block;width:100%;margin-top:12px;background:transparent;color:var(--cream);border:1px solid var(--line)}
+.loading{text-align:center;color:var(--muted);padding:40px 0;font-size:16px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px;opacity:.85}
+
+[hidden]{display:none!important}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+#wipe{position:fixed;inset:0;z-index:8;pointer-events:none;
+ background:radial-gradient(circle at var(--x,50%) var(--y,60%),#fff1cf 0,#f0c985 10%,#e0364f 30%,#3a0a1f 58%,#16050d 100%);
+ clip-path:circle(0px at var(--x,50%) var(--y,60%));transition:clip-path .95s cubic-bezier(.7,0,.25,1)}
+#wipe.on{clip-path:circle(150vmax at var(--x,50%) var(--y,60%))}
+#wipe.off{opacity:0;transition:opacity 1s ease .05s}
+
+#intro{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:0}
+#intro>*{animation:inUp 1s cubic-bezier(.2,.8,.2,1) both}
+#intro .tag{animation-delay:.15s}#intro h2{animation-delay:.3s}#intro p{animation-delay:.45s}#intro .go{animation-delay:.6s}#intro small{animation-delay:.8s}
+@keyframes inUp{from{opacity:0;transform:translateY(26px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.orbwrap{position:relative;width:190px;height:190px;display:grid;place-items:center;margin-bottom:26px;animation:floaty 5s ease-in-out infinite!important}
+@keyframes floaty{50%{transform:translateY(-12px)}}
+.orb{width:128px;height:128px;border-radius:50%;display:grid;place-items:center;font-size:40px;color:#ffe9b8;
+ background:radial-gradient(circle at 34% 28%,#ffb3be 0,#e0364f 38%,#7d0f2a 78%);
+ box-shadow:0 0 50px #e0364fcc,0 0 120px #e0364f77,inset -12px -16px 30px #3a0a1f99,inset 8px 8px 22px #ffffff40;
+ animation:pulse 3s ease-in-out infinite;transition:transform 1s cubic-bezier(.6,0,.2,1),opacity 1s}
+@keyframes pulse{50%{box-shadow:0 0 70px #e0364f,0 0 160px #e0364f88,inset -12px -16px 30px #3a0a1f99,inset 8px 8px 22px #ffffff40}}
+.ring{position:absolute;border-radius:50%;border:1px dashed var(--gold);opacity:.55}
+.r1{inset:6px;animation:spin 18s linear infinite}
+.r2{inset:-14px;border-style:dotted;opacity:.35;animation:spin 28s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+#intro .tag{font-size:13px;color:var(--gold);letter-spacing:.14em}
+#intro h2{font-size:58px;font-weight:800;margin:8px 0 10px;line-height:1.2;background:linear-gradient(90deg,#ff8a9a,#fff1cf,var(--gold),#ff8a9a);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:inUp 1s .3s both,shine 5s linear infinite!important}
+@keyframes shine{to{background-position:200% center}}
+#intro p{max-width:340px;font-size:16px;line-height:2;color:#f3dfe3}
+.go{position:relative;overflow:hidden;margin-top:26px;padding:16px 44px;font-size:18px;font-weight:800;color:#3a0a1f;border:0;border-radius:99px;cursor:pointer;
+ background:linear-gradient(90deg,#f0c985,#ffe6b0,#f0c985);box-shadow:0 12px 40px #f0c98555,0 0 0 6px #f0c98518}
+.go::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(90deg,transparent,#ffffffaa,transparent);transform:skewX(-20deg);animation:sweep 3s ease-in-out infinite}
+@keyframes sweep{60%,100%{left:120%}}
+#intro small{margin-top:18px;font-size:12px;color:var(--muted);opacity:.85}
+#intro.leaving .orb{transform:scale(3.2);opacity:0}
+#intro.leaving>*:not(.orbwrap){opacity:0!important;transform:translateY(-18px);transition:.5s;animation:none!important}
+#intro.leaving .orbwrap{animation:none!important}
+
+.reveal{opacity:0;animation:rv .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d,0s)}
+@keyframes rv{from{opacity:0;transform:translateY(26px) scale(.98);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+.note{text-align:center;font-size:12px;color:var(--gold);margin-bottom:12px;opacity:.9}
+html{background:#16050d}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<canvas id="fx"></canvas>
+<div id="wipe"></div>
+
+<div id="intro">
+  <div class="orbwrap"><div class="ring r1"></div><div class="ring r2"></div><div class="orb">✦</div></div>
+  <div class="tag">🍉 YALDA NIGHT 🍉</div>
+  <h2>نیت کن</h2>
+  <p>چشمانت را ببند، یک نفس عمیق بکش و آنچه در دل داری را در ذهنت بسپار. وقتی آماده شدی، دکمه را بزن.</p>
+  <button class="go" id="go">نیت کردم ✦</button>
+</div>
+
+<main id="app" hidden>
+  <header class="reveal">
+    <div class="tag">🍉 YALDA NIGHT 🍉</div>
+    <h1>فال حافظ شب یلدا</h1>
+    <p>فال امشب تو از دیوان حافظ</p>
+  </header>
+  <div class="note reveal" id="note" hidden>این فال تو در همین مرورگر ذخیره شده است ✦</div>
+
+  <section class="poem reveal" style="--d:.15s">
+    <span class="badge" id="badge">فال تو</span>
+    <div class="ptitle" id="ptitle"></div>
+    <div id="poem"></div>
+  </section>
+
+  <section class="tabir reveal" id="tabirBox">
+    <h3>تعبیر فال</h3>
+    <div id="tabir"></div>
+  </section>
+
+  <section class="coupon reveal" id="couponBox">
+    <div>
+      <small>هدیهٔ شب یلدا از <b id="storeName"></b></small>
+      <div class="desc" id="cDesc"></div>
+      <div class="code" id="cCode"></div>
+    </div>
+    <button class="copy" id="copyBtn">کپی کد</button>
+  </section>
+  <a class="btn shop reveal" id="shopLink" target="_blank" rel="noopener">رفتن به فروشگاه ←</a>
+  <footer class="reveal" id="foot">یلدا مبارک</footer>
+</main>
+
+<script>
+/* ====== تنظیمات (اینجا را عوض کنید) ====== */
+const STORE_NAME = "فروشگاه شما";
+const STORE_URL  = "https://example.com";
+const COUPON_DESC = "تخفیف ویژه شب یلدا روی کل خرید";
+const CODES = ["YALDA-01","YALDA-02","YALDA-03","YALDA-04","YALDA-05"]; // ۵ کد خودتان
+/* ======================================== */
+
+const API = "https://api.ganjoor.net/api/ganjoor/poem/random?poetId=2"; // poetId=2 : حافظ
+
+/* اگر اینترنت/گنجور در دسترس نبود، این غزل نمایش داده می‌شود */
+const FALLBACK = {title:"غزل شمارهٔ ۱", fullUrl:"/hafez/ghazal/sh1", beyts:[
+["الا یا ایها الساقی ادر کأساً و ناولها","که عشق آسان نمود اول ولی افتاد مشکل‌ها"],
+["به بوی نافه‌ای کاخر صبا زان طره بگشاید","ز تاب جعد مشکینش چه خون افتاد در دل‌ها"],
+["مرا در منزل جانان چه امن عیش چون هر دم","جرس فریاد می‌دارد که بربندید محمل‌ها"],
+["به می سجاده رنگین کن گرت پیر مغان گوید","که سالک بی‌خبر نبود ز راه و رسم منزل‌ها"],
+["شب تاریک و بیم موج و گردابی چنین هایل","کجا دانند حال ما سبکباران ساحل‌ها"],
+["همه کارم ز خودکامی به بدنامی کشید آخر","نهان کی ماند آن رازی کز او سازند محفل‌ها"],
+["حضوری گر همی‌خواهی از او غایب مشو حافظ","متی ما تلق من تهوی دع الدنیا و اهملها"]]};
+
+/* مضمون‌ها برای ساخت تعبیر: کلیدواژه‌ها در متن غزل شمرده می‌شوند */
+const THEMES = [
+ {k:["عشق","یار","دلبر","جانان","معشوق","دوست","زلف","لب","دلدار","نگار","جانم","دلم"],
+  t:"عشق و دلبستگی در زندگی‌ات پررنگ است. اگر نیتی دربارهٔ رابطه یا کسی داشتی، با صداقت و دل‌پاکی جلو برو؛ سرانجامش به نفع توست."},
+ {k:["می","ساقی","باده","جام","مستی","میخانه","رند","قدح","شراب","خمار","پیمانه"],
+  t:"وقت گشاده‌دلی و سبک‌شدن از سخت‌گیری است. شادی و آرامش به تو نزدیک می‌شود؛ فقط از تندروی و بی‌احتیاطی دوری کن."},
+ {k:["غم","گریه","اشک","درد","ماتم","فغان","ناله","خون","ستم","جفا","رنج","بلا"],
+  t:"روزگاری کمی سنگین است، اما این غم ماندگار نیست. حرف دلت را با کسی که به او اطمینان داری بگو؛ سبک‌تر می‌شوی و گره باز می‌شود."},
+ {k:["فراق","هجر","دوری","غربت","جدایی","انتظار","هجران","دور"],
+  t:"دوره‌ای از دوری و انتظار را می‌گذرانی. صبور باش؛ پایان این انتظار از آنچه فکر می‌کنی نزدیک‌تر است."},
+ {k:["وصل","وصال","دیدار","سحر","صبح","صبا","نسیم","مژده","بشارت","طلوع","روز"],
+  t:"خبر خوش و گره‌گشایی در راه است. آنچه منتظرش هستی به‌زودی به نتیجه می‌رسد؛ دلت را قرص نگه دار."},
+ {k:["بهار","گل","باغ","چمن","بلبل","نوروز","لاله","سبزه","شکوفه","گلشن"],
+  t:"فصل شکوفایی و تازه‌شدن است. کاری که شروع کرده‌ای یا خواهی کرد، رشد می‌کند و ثمر می‌دهد."},
+ {k:["دنیا","جهان","گردون","فلک","دهر","روزگار","دولت","زر","مال","ملک","سلطان","جم"],
+  t:"چرخ روزگار همیشه یک‌جا نمی‌ماند. به مال و مقام زیاد دل نبند، به داشته‌هایت قانع باش و از امروزت لذت ببر."},
+ {k:["راه","منزل","سفر","کعبه","قافله","محمل","رهرو","مقصد","کوی","کاروان"],
+  t:"تغییر یا سفری در پیش است؛ چه واقعی و چه در مسیر زندگی. راه را ادامه بده، هرچند ناهموار باشد؛ مقصد در دسترس است."},
+ {k:["زاهد","واعظ","شیخ","محتسب","ریا","زهد","صوفی","خرقه","سالوس","توبه"],
+  t:"از ظاهرسازی و قضاوت عجولانه دوری کن. صداقت با خودت و دیگران، مهم‌تر از نمایش دادن است."},
+ {k:["خدا","دعا","لطف","رحمت","ایزد","پیر","همت","فیض","کرم","توکل","الله","یزدان"],
+  t:"پشتیبانی نادیده‌ای همراه توست. توکل کن و دعا و امید را رها نکن؛ کمک از جایی که فکرش را نمی‌کنی می‌رسد."},
+ {k:["شب","تاریک","ظلمت","شمع","آتش","ماه","ستاره","سیاه","تیره"],
+  t:"شب تاریک است ولی همیشه به صبح ختم می‌شود. همان‌طور که بلندترین شب سال تمام می‌شود، دورهٔ دشوار تو هم می‌گذرد."},
+ {k:["راز","نهان","پنهان","آشکار","سر","اسرار","هویدا","پرده","حجاب"],
+  t:"رازی در میان است که ممکن است آشکار شود. بهتر است صادق باشی و پیش از آنکه دیگران بگویند، خودت حرف دلت را بزنی."}
+];
+
+const norm = s => s.replace(/[ًٌٍَُِّْ‌]/g,"").replace(/ي/g,"ی").replace(/ك/g,"ک");
+
+function buildTabir(text){
+  const words = norm(text).split(/[\s،؛.:!؟\-–—"«»()]+/).filter(Boolean);
+  const set = new Map(); words.forEach(w=>set.set(w,(set.get(w)||0)+1));
+  const scored = THEMES.map(th=>({th,s:th.k.reduce((a,k)=>a+(set.get(norm(k))||0),0)}))
+    .filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,3);
+  const parts = scored.length ? scored.map(x=>x.th.t)
+    : ["این غزل پیام آرامش و امید دارد. به دلت و نیت‌ات اعتماد کن و قدم بعدی را با آرامش بردار."];
+  parts.push("این تعبیر کلی و بر پایهٔ مضمون غزل است. به نیتی که کردی فکر کن و ببین کدام بیت با دلت سازگارتر است.");
+  return parts;
+}
+
+const $ = id => document.getElementById(id), KEY = "hafez_yalda_code", FAL_KEY = "hafez_yalda_fal";
+$("storeName").textContent = STORE_NAME; $("shopLink").href = STORE_URL; $("cDesc").textContent = COUPON_DESC;
+
+/* کد تخفیف: بار اول رندوم انتخاب و در مرورگر ذخیره می‌شود؛ دفعات بعد همان کد */
+function getCode(){
+  try{
+    const s = localStorage.getItem(KEY);
+    if(s && CODES.includes(s)) return s;
+    const c = CODES[Math.floor(Math.random()*CODES.length)];
+    localStorage.setItem(KEY,c); return c;
+  }catch(e){ return CODES[Math.floor(Math.random()*CODES.length)] }
+}
+$("cCode").textContent = getCode();
+
+function toBeyts(p){
+  const out=[]; let hold=null;
+  if(Array.isArray(p.verses) && p.verses.length){
+    p.verses.forEach(v=>{
+      const t=(v.text||"").trim(); if(!t) return;
+      if(v.versePosition===0){ if(hold) out.push([hold]); hold=t }
+      else if(v.versePosition===1 && hold!==null){ out.push([hold,t]); hold=null }
+      else { if(hold){out.push([hold]);hold=null} out.push([t]) }
+    });
+    if(hold) out.push([hold]);
+    return out;
+  }
+  const lines=(p.plainText||"").split(/\n+/).map(s=>s.trim()).filter(Boolean);
+  for(let i=0;i<lines.length;i+=2) out.push(lines.slice(i,i+2));
+  return out;
+}
+
+async function fetchGhazal(){
+  for(let i=0;i<8;i++){
+    const r = await fetch(API,{cache:"no-store"});
+    if(!r.ok) throw new Error("http "+r.status);
+    const p = await r.json();
+    const url = p.fullUrl || p.urlSlug || "";
+    if(url.includes("ghazal") || i===7) return {title:p.title||"", fullUrl:url, beyts:toBeyts(p)};
+  }
+}
+
+
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+const setD = (el,d)=>el.style.setProperty("--d",d.toFixed(2)+"s");
+
+function render(g, returning){
+  $("ptitle").textContent = g.title ? "غزل — "+g.title.replace(/^غزل\s*/,"") : "";
+  $("poem").innerHTML = g.beyts.map((b,i)=>`<div class="beyt reveal" style="--d:${(.45+i*.15).toFixed(2)}s">${b.map(m=>`<span>${m}</span>`).join("")}</div>`).join("");
+  $("tabir").innerHTML = buildTabir(g.beyts.flat().join(" ")).map(t=>`<p>${t}</p>`).join("");
+  const base = .45 + g.beyts.length*.15;
+  setD($("tabirBox"),base+.1); setD($("couponBox"),base+.35); setD($("shopLink"),base+.5); setD($("foot"),base+.6);
+  $("note").hidden = !returning;
+}
+
+/* ---------- افکت ذرات ---------- */
+const cv=$("fx"), ctx=cv.getContext("2d"); let W=0,H=0,P=[],raf=0;
+function fit(){const d=window.devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
+fit(); addEventListener("resize",fit);
+function loop(){
+  ctx.clearRect(0,0,W,H); P=P.filter(p=>p.l>0);
+  P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.vx*=.985;p.l-=p.d;ctx.globalAlpha=Math.max(p.l,0);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.s,0,7);ctx.fill()});
+  ctx.globalAlpha=1; raf = P.length ? requestAnimationFrame(loop) : (ctx.clearRect(0,0,W,H),0);
+}
+function burst(x,y,n){
+  const cols=["#f0c985","#ffe3a8","#e0364f","#ff8a9a","#ffffff"];
+  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,sp=2+Math.random()*9;
+    P.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-2,l:1,s:1.4+Math.random()*3.4,c:cols[i%cols.length],d:.008+Math.random()*.014})}
+  if(!raf) loop();
+}
+
+/* ---------- جریان صفحه ---------- */
+let saved=null;
+try{ saved=JSON.parse(localStorage.getItem(FAL_KEY)||"null"); if(!(saved&&Array.isArray(saved.beyts)&&saved.beyts.length)) saved=null }catch(e){}
+
+let pending=null;
+if(saved){                       // قبلاً فال گرفته؛ همان فال بدون تغییر
+  $("intro").hidden=true; $("app").hidden=false; render(saved,true);
+}else{                           // بار اول: صفحهٔ نیت‌کردن، فال در پس‌زمینه آماده می‌شود
+  pending = fetchGhazal().catch(()=>null);
+}
+
+$("go").onclick = async ev => {
+  const b=$("go"); if(b.disabled) return; b.disabled=true;
+  const r=b.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2;
+  const w=$("wipe"); w.style.setProperty("--x",x+"px"); w.style.setProperty("--y",y+"px");
+  burst(x,y,170);
+  $("intro").classList.add("leaving");
+  await sleep(350); w.classList.add("on");
+
+  let g=await pending, ok=!!(g&&g.beyts&&g.beyts.length);
+  if(!ok) g=FALLBACK;
+  await sleep(700);
+  render(g,false);
+  if(ok){ try{ localStorage.setItem(FAL_KEY, JSON.stringify(g)) }catch(e){} }
+  $("intro").hidden=true; $("app").hidden=false; scrollTo(0,0);
+  w.classList.add("off"); burst(W/2,H*.28,110);
+  setTimeout(()=>{w.remove()},1300);
+};
+
+$("copyBtn").onclick = async () => {
+  const code = $("cCode").textContent;
+  try{ await navigator.clipboard.writeText(code) }
+  catch(e){ const r=document.createRange(); r.selectNodeContents($("cCode")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("copy") }
+  $("copyBtn").textContent = "کپی شد ✓";
+};
+for(let k=0;k<50;k++){const s=document.createElement("i");s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;transform:scale(${.5+Math.random()})`;$("stars").appendChild(s)}
+</script>
+</body>
+</html>
